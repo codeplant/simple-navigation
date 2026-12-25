@@ -182,8 +182,8 @@ module SimpleNavigation
     end
 
     def selected_by_subpath?
-      escaped_url = Regexp.escape(url_for_autohighlight)
-      !!(request_uri =~ %r{^#{escaped_url}(/|$||\?)}i)
+      escaped_url = Regexp.escape(url_for_autohighlight.chomp('/'))
+      !!(request_uri =~ %r{^#{escaped_url}(/|$|\?)}i)
     end
 
     def setup_sub_navigation(items = nil, &sub_nav_block)

@@ -364,6 +364,40 @@ RSpec.describe SimpleNavigation::Item do
           end
         end
 
+        ['url', 'url?page=2'].each do |request_uri|
+          context "when the current url is #{request_uri}" do
+            before do
+              allow(adapter).to receive_messages(request_uri: request_uri)
+            end
+
+            it 'returns true' do
+              expect(item.selected?).to be true
+            end
+          end
+        end
+
+        context "when the current url only starts with the item's url" do
+          before do
+            allow(adapter).to receive_messages(request_uri: 'url_group/test')
+          end
+
+          it 'returns false' do
+            expect(item.selected?).to be false
+          end
+        end
+
+        context "when the item's url ends with a slash" do
+          let(:url) { 'url/' }
+
+          before do
+            allow(adapter).to receive_messages(request_uri: 'url/test')
+          end
+
+          it 'returns true' do
+            expect(item.selected?).to be true
+          end
+        end
+
         context "when the current url is not a sub path of the item's url" do
           before do
             allow(adapter).to receive_messages(request_uri: 'other/test')
